@@ -1,0 +1,47 @@
+name: Sprachen ableiten (O·C·E·A·N i18n)
+
+# Wiederverwendbarer Ablauf – das „Unterprogramm“. Ein Projekt ruft ihn mit drei Zeilen auf (vorlage/sprachen.yml):
+#   de.json geändert → en.json (Master) → alle Sprachen aus i18n.config.json → Commit auf denselben Branch.
+on:
+  workflow_call:
+    inputs:
+      conf:   { type: string,  default: "i18n.config.json", description: "Konfiguration im Projekt" }
+      langs:  { type: string,  default: "",                 description: "nur diese Sprachen, z. B. fr,it" }
+      all:    { type: boolean, default: false,              description: "alles neu übersetzen" }
+      stack:  { type: string,  default: "v1",               description: "Version des Stacks (Tag oder Branch)" }
+    secrets:
+      DEEPSEEK_API_KEY: { required: false }
+
+jobs:
+  uebersetzen:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Benji19870/ocean-i18n
+          ref: ${{ inputs.stack }}
+          path: .ocean-i18n
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Übersetzen
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CONF: ${{ inputs.conf }}
+          LANGS: ${{ inputs.langs }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ -z "$DEEPSEEK_API_KEY" ]; then echo "Kein Secret DEEPSEEK_API_KEY – nichts zu tun."; exit 0; fi
+          A="--conf $CONF"; [ -n "$LANGS" ] && A="$A --langs $LANGS"; [ "$ALL" = "true" ] && A="$A --all"
+          node .ocean-i18n/werkzeug/uebersetzen.mjs $A
+      - name: Eintragen
+        run: |
+          rm -rf .ocean-i18n
+          git add -A
+          if git diff --cached --quiet; then echo "Keine Änderung."; exit 0; fi
+          git config user.name "O·C·E·A·N i18n"; git config user.email "actions@users.noreply.github.com"
+          git commit -m "Sprachen abgeleitet (O·C·E·A·N i18n)"
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"

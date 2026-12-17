@@ -1,0 +1,12 @@
+{
+  "name": "Demo-App",
+  "titel": "Fräsen mit Spirale",
+  "werkzeug": "Werkzeug",
+  "zustellung": "Zustellung je Durchgang",
+  "start": "Starten",
+  "bahnen": {
+    "one": "1 Bahn",
+    "other": "{n} Bahnen"
+  },
+  "fertig": "Fertig nach {a}."
+}

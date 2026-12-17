@@ -1,0 +1,14 @@
+# In dein Projekt kopieren als .github/workflows/sprachen.yml – mehr braucht es nicht.
+# Dazu im Projekt: i18n.config.json (Vorlage: beispiel/i18n.config.json), i18n/<app>/de.json, ocean-i18n.js,
+# und das Repo-Secret DEEPSEEK_API_KEY (Settings › Secrets and variables › Actions).
+name: Sprachen ableiten
+on:
+  push:
+    paths: ["i18n/*/de.json", "i18n/*/en.json", "i18n.config.json"]
+  workflow_dispatch:
+jobs:
+  sprachen:
+    uses: Benji19870/ocean-i18n/.github/workflows/sprachen.yml@v1
+    permissions:
+      contents: write
+    secrets: inherit

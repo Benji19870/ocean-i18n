@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo-App</title>
+<style>body{font:16px system-ui;background:#0b1620;color:#dfe9f1;padding:24px}button{font:inherit;padding:8px 16px}</style>
+</head>
+<body>
+<h1 id="titel"></h1>
+<p><label><span id="lw"></span> <input value="Ø 10 mm"></label></p>
+<p><label><span id="lz"></span> <input value="0.5 mm"></label></p>
+<button id="go"></button>
+<p id="out"></p>
+<!-- Optional: window.I18N_CONF={pfad:"i18n/", sprache:"fr"} -->
+<script src="../ocean-i18n.js"></script>
+<script>
+const t = I18N.ns("demo");
+const malen = () => {
+  document.title = t("name");
+  titel.textContent = t("titel");
+  lw.textContent = t("werkzeug");
+  lz.textContent = t("zustellung");
+  go.textContent = t("start");
+};
+I18N.later(malen);   // jetzt und nach dem Laden der Sprachdateien
+go.onclick = () => {
+  const n = 3, zeit = new Date().toLocaleTimeString(I18N.locale);   // Datum/Uhrzeit immer über I18N.locale
+  out.textContent = t("bahnen", { n }) + " · " + t("fertig", { a: zeit });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "produkt": "Demo-App – a small offline web app (PWA) for CNC machinists",
+  "pfad": "i18n",
+  "stand": "i18n-stand",
+  "quelle": "de",
+  "master": "en",
+  "sprachen": ["fr", "nl", "it", "es", "pt", "pl", "tr"],
+  "marken": ["O·C·E·A·N", "Demo-App", "G-Code"],
+  "begriffe": {
+    "infeed": "depth of cut per pass on a CNC machine",
+    "tool": "a cutting tool (end mill, drill), not a software tool"
+  },
+  "fest": {},
+  "anbieter": { "url": "https://api.deepseek.com/chat/completions", "modell": "deepseek-chat" }
+}
